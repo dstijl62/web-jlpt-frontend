@@ -1,0 +1,17 @@
+.cart-item img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+}
+
+.quantity-input {
+  width: 40px;
+  text-align: center;
+  padding: 0;
+  margin: 0 auto;
+}
+
+table.table th:nth-child(3),
+table.table td:nth-child(3) {
+  width: 80px;
+}

@@ -1,0 +1,72 @@
+.nav-red {
+  background: #fff2f2 !important;
+}
+
+.navbar-brand img {
+  height: 45px;
+  width: auto;
+  border-radius: 10px;
+}
+
+.cart-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.cart-wrapper img {
+  width: 28px;
+  height: auto;
+}
+
+.cart-count {
+  position: absolute;
+  top: -1px;
+  right: 18px;
+  background: red;
+  color: white;
+  font-size: 10px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===================== */
+/* Ghi đè màu xanh mặc định của Bootstrap cho danh mục đang chọn */
+.list-group-item.active {
+  background-color: transparent !important; /* Xóa nền xanh */
+  color: #ff9800 !important; /* Chữ màu cam */
+  font-weight: 600;
+  border-left: 4px solid #ff9800 !important; /* Gạch đứng màu cam bên trái */
+  border-color: transparent; /* Xóa viền mặc định */
+}
+
+/* Hiệu ứng khi hover vào danh mục */
+.list-group-item:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/*  */
+
+/* ================== Nút Hi! admin trên Navbar ================== */
+.navbar .btn-secondary {
+  background-color: transparent !important; /* Xóa nền xám */
+  border: none !important; /* Xóa viền (nếu có) */
+  color: #ff9800 !important; /* Đổi màu chữ thành cam */
+  font-weight: 600; /* (Tùy chọn) In đậm chữ cho dễ nhìn */
+  box-shadow: none !important; /* Xóa bóng đổ (nếu có) */
+  padding-left: 0; /* Căn chỉnh lại khoảng cách */
+  padding-right: 0;
+}
+
+/* Đảm bảo khi hover hoặc click vào cũng không bị đổi màu nền xám */
+.navbar .btn-secondary:hover,
+.navbar .btn-secondary:focus,
+.navbar .btn-secondary:active,
+.navbar .btn-secondary.show {
+  background-color: transparent !important;
+  color: #ff9800 !important;
+  box-shadow: none !important;
+}

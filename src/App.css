@@ -1,0 +1,166 @@
+/* src/App.css */
+
+body {
+  display: flex;
+  flex-direction: column;
+  padding-top: 70px; /* Tránh navbar fixed-top che nội dung */
+  min-height: 100vh;
+}
+
+footer {
+  margin-top: auto;
+  width: 100%;
+
+  /* THÊM 2 DÒNG NÀY ĐỂ TĂNG Z-INDEX CHO FOOTER */
+  position: relative;
+  z-index: 1050; /* Số càng lớn thì càng nổi lên trên. 1050 là lớn hơn Sidebar (1000) */
+}
+
+/* ================== Navbar ================== */
+.nav-red {
+  background: #fff2f2 !important;
+}
+
+.navbar-brand img {
+  height: 45px;
+  width: auto;
+  border-radius: 10px;
+}
+
+.cart-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.cart-wrapper img {
+  width: 28px;
+  height: auto;
+}
+
+.cart-count {
+  position: absolute;
+  top: -1px;
+  right: 18px;
+  background: red;
+  color: white;
+  font-size: 10px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ================== Footer ================== */
+.footer-red {
+  background: #fff2f2 !important;
+}
+
+.brand-icon img {
+  width: 130px;
+}
+/* ================== Trang Đăng nhập / Đăng ký ================== */
+.register-block {
+  background-color: #eee;
+  padding: 60px 0; /* Tạo khoảng cách trên dưới cho khung */
+  /* XÓA dòng min-height và display: flex ở đây */
+}
+
+.register-card {
+  border-radius: 25px !important;
+}
+
+/* Đảm bảo body không bị đẩy quá xa */
+body {
+  padding-top: 70px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Thẻ main sẽ tự động giãn ra để đẩy footer xuống dưới cùng */
+main {
+  flex: 1 0 auto;
+}
+
+/* ================== Danh mục (Category) ================== */
+.list-group-item {
+  border: none !important;
+}
+
+.list-group-item.active {
+  background-color: transparent !important;
+  color: #ff9800 !important;
+  font-weight: 600;
+  border-left: 4px solid #ff9800 !important;
+}
+
+.list-group-item:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* ================== Sản phẩm ================== */
+.product-card {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.product-card .product-image {
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.1) translateY(-18px);
+}
+
+.product-card:hover {
+  box-shadow: 3px -3px 15px rgba(0, 0, 0, 0.25);
+}
+
+.product-img img {
+  height: 250px;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* ==================== */
+
+/* Slider lớn */
+.carousel-item img {
+  height: 300px;
+  object-fit: cover;
+}
+
+/* Slider nhỏ (Dụng cụ) */
+.utensils .multi-img {
+  height: 300px;
+  width: 50%;
+  object-fit: cover;
+  object-position: center -20px;
+  padding: 30px;
+  transition: transform 0.5s ease;
+  cursor: pointer;
+}
+
+.utensils .multi-img:hover {
+  transform: scale(1.1);
+  background-color: #6600075b;
+}
+
+.utensil-name {
+  margin-top: -120px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Sản phẩm */
+.product-img img {
+  height: 250px;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* ==================== */

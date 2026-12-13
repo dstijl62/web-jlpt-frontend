@@ -1,0 +1,116 @@
+/* ================== 1. DANH MỤC (CATEGORIES) ================== */
+.category-list {
+  padding-left: 0;
+}
+
+.category-list li {
+  margin-bottom: 5px;
+}
+
+.category-list a {
+  display: block;
+  padding: 10px 15px;
+  color: #555;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+  border-left: 4px solid transparent;
+}
+
+.category-list a:hover {
+  color: #ff9800;
+}
+
+.category-list a.active-category {
+  background-color: transparent;
+  color: #ff9800;
+  border-left: 4px solid #ff9800;
+}
+
+/* ================== 2. THẺ TÀI LIỆU (MATERIAL CARDS) ================== */
+
+.product-card {
+  overflow: hidden;
+  border-radius: 8px;
+  transition: box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Kích thước ảnh giữ nguyên */
+.product-image {
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Tinh chỉnh phần text */
+.product-card h6 {
+  font-size: 1.05rem;
+  color: #333;
+}
+
+.product-card hr {
+  margin: 8px 0 12px 0;
+  border-top: 1px solid #ddd;
+}
+
+/* Nút Xem chi tiết: Làm cho nó mỏng (nhỏ) lại một chút */
+.custom-btn {
+  color: #198754;
+  border-color: #198754;
+  border-radius: 4px;
+  font-size: 1.2rem; /* Chữ nhỏ hơn chút */
+  padding: 6px 0; /* Giảm padding trên dưới để nút mỏng hơn */
+  font-weight: 500;
+}
+
+.custom-btn:hover {
+  background-color: #198754;
+  color: white;
+}
+
+/* Giá tiền */
+.price-text {
+  color: #198754;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* =========== */
+
+/* ================== 3. THANH PHÂN TRANG (PAGINATION) ================== */
+.pagination {
+  gap: 8px; /* Tạo khoảng cách giữa các nút */
+}
+
+.pagination .page-link {
+  border-radius: 4px !important; /* Bo tròn góc cho từng nút */
+  color: #198754; /* Màu chữ xanh lá (giống nút Download) */
+  border: 1px solid #dee2e6;
+  padding: 6px 12px;
+  transition: all 0.2s ease;
+}
+
+.pagination .page-link:hover {
+  background-color: #f8f9fa;
+  color: #146c43;
+}
+
+/* Màu nền đỏ cho nút đang được chọn (Trang hiện tại) */
+.pagination .page-item.active .page-link {
+  background-color: #dc3545 !important; /* Màu đỏ */
+  border-color: #dc3545 !important;
+  color: white !important;
+}
+
+/* Nút bị vô hiệu hóa (Previous khi ở trang 1) */
+.pagination .page-item.disabled .page-link {
+  color: #6c757d;
+  background-color: #f8f9fa;
+  border-color: #dee2e6;
+  cursor: not-allowed;
+}

@@ -1,0 +1,71 @@
+/* Wrapper bên ngoài để căn giữa */
+.sub-navbar-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: -20px;
+  margin-bottom: 30px;
+}
+
+/* Khung chứa thanh Nav (Bo tròn, đổ bóng) */
+.sub-navbar-container {
+  background-color: #ffffff;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  padding: 6px 25px;
+  width: 850px;
+  display: flex;
+  justify-content: center;
+  transform: scale(1.1); /* Phóng to nhẹ như bạn muốn */
+}
+
+/* Chỉnh màu và hiệu ứng cho chữ */
+.sub-navbar-link {
+  color: #333 !important;
+  font-weight: 500;
+  font-size: 15px;
+  position: relative;
+  transition: color 0.3s ease;
+  padding: 5px 0 !important;
+}
+
+.sub-navbar-link:hover {
+  color: #ff9800 !important;
+}
+
+/* Gạch chân khi hover (Chỉ dùng cho màn hình to) */
+@media (min-width: 992px) {
+  .sub-navbar-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background-color: #ff9800;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+  }
+  .sub-navbar-link:hover::after {
+    width: 100%;
+  }
+}
+
+/* Tinh chỉnh cho màn hình nhỏ (Mobile) */
+@media (max-width: 991.98px) {
+  .sub-navbar-container {
+    border-radius: 10px; /* Bo góc nhẹ trên mobile cho đẹp */
+    padding: 10px 20px;
+  }
+
+  /* Căn lề trái cho danh sách khi xổ xuống */
+  .navbar-nav {
+    align-items: flex-start !important;
+    padding-top: 10px;
+    gap: 10px !important;
+  }
+
+  .sub-navbar-link {
+    padding: 5px 0 !important;
+  }
+}

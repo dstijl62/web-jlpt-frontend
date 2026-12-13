@@ -1,0 +1,214 @@
+/* ================== BỐ CỤC TRANG BLOG ================== */
+.blog-layout {
+  display: flex;
+  background-color: rgb(250, 250, 250);
+  min-height: calc(100vh - 70px);
+  padding-top: 20px;
+  position: relative;
+}
+
+/* 1. Khung giữ chỗ cố định bên trái */
+.blog-sidebar-placeholder {
+  width: 255px; /* 240px (Sidebar) + 15px (Margin) */
+  flex-shrink: 0;
+  padding-right: 15px;
+}
+
+/* 2. Thanh Sidebar (Được ghim cố định) */
+.blog-sidebar {
+  background-color: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 10px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+
+  position: fixed; /* Cố định, không đẩy khối khác */
+  top: 90px;
+  left: 15px;
+  height: calc(100vh - 100px);
+  overflow-y: auto;
+  transition:
+    transform 0.3s ease-in-out,
+    opacity 0.3s ease-in-out;
+  width: 280px;
+  z-index: 1000;
+}
+
+/* Khi Sidebar mở */
+.blog-sidebar.open {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Khi Sidebar đóng (Trượt sang trái) */
+.blog-sidebar.closed {
+  transform: translateX(-120%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 3. Khối Blog (Đứng yên) */
+.blog-content {
+  flex: 1;
+  padding: 0 0px 100px 300px;
+  max-width: 60%;
+}
+
+/* Nút mở danh mục trên máy tính */
+.floating-toggle-btn {
+  position: fixed;
+  top: 90px;
+  left: 20px;
+  z-index: 1000;
+}
+
+.floating-toggle-btn button {
+  background-color: #fff !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 6px !important;
+  color: #198754 !important;
+  width: 40px;
+  height: 40px;
+}
+
+.floating-toggle-btn button:hover {
+  background-color: #f8f9fa !important;
+}
+/* ================== RESPONSIVE (MOBILE & TABLET) ================== */
+@media (max-width: 991.98px) {
+  .blog-layout {
+    flex-direction: column;
+    padding-top: 10px;
+  }
+
+  /* Trên mobile, placeholder bị ẩn đi */
+  .blog-sidebar-placeholder {
+    display: none;
+  }
+
+  /* Sidebar chuyển sang dạng tĩnh, xếp chồng lên trên */
+  .blog-sidebar {
+    position: relative;
+    top: 0;
+    left: 0;
+    height: auto;
+    width: 100%;
+    margin-bottom: 20px;
+    transform: none;
+    opacity: 1;
+  }
+
+  .blog-sidebar.closed {
+    display: none; /* Ẩn hoàn toàn trên mobile khi đóng */
+  }
+
+  /* SỬA LỖI TẠI ĐÂY */
+  .blog-content {
+    padding: 15px; /* Căn đều lề 2 bên 15px */
+    max-width: 100%; /* Bỏ giới hạn 60% */
+    width: 100%; /* Đảm bảo chiếm toàn bộ chiều rộng */
+  }
+}
+
+/* ================== CÁC CLASS KHÁC ================== */
+.blog-sidebar-item {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  padding: 5px;
+  border-radius: px;
+}
+.blog-sidebar-item:hover {
+  background-color: #f8f9fa;
+}
+
+/* Lưới ảnh */
+.blog-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: 70% 30%;
+  gap: 4px;
+  height: 600px;
+  padding: 30px 0px 30px 0px;
+}
+.top-left {
+  grid-column: span 3;
+  grid-row: 1;
+}
+.top-right {
+  grid-column: span 3;
+  grid-row: 1;
+}
+.bottom-left {
+  grid-column: span 2;
+  grid-row: 2;
+}
+.bottom-mid {
+  grid-column: span 2;
+  grid-row: 2;
+}
+.bottom-right {
+  grid-column: span 2;
+  grid-row: 2;
+}
+
+.blog-img-wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+.blog-grid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.blog-grid-img:hover {
+  opacity: 0.9;
+}
+
+.blog-basic-img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Thanh tương tác */
+.blog-action {
+  transition: color 0.2s ease;
+}
+.blog-action:hover {
+  color: #198754;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* ================== HIỆU ỨNG ẢNH TRÀN VIỀN (IMAGE BLEED) ================== */
+
+/* Ảnh cần có lề âm để kéo giãn ra ngoài khung */
+.image-bleed {
+  /* Kéo lề trái và phải ra ngoài 20px (bằng với padding của thẻ card) */
+  margin-left: -20px !important;
+  margin-right: -20px !important;
+
+  /* Đảm bảo ảnh không bị cắt xấu ở các góc */
+  border-radius: 0 !important;
+
+  /* Nếu bạn muốn giữ bo góc cho ảnh, có thể dùng cách phức tạp hơn, 
+     nhưng thường tràn viền thì sẽ bỏ bo góc */
+}
+
+/* Điều chỉnh lại lưới ảnh bên trong cho cân đối */
+.image-bleed .blog-grid-layout {
+  border-radius: 0 !important;
+  height: 650px; /* Tùy chỉnh lại chiều cao nếu cần */
+}
+
+/* Trên mobile, padding của card nhỏ hơn (thường là 15px hoặc 1rem) */
+@media (max-width: 768px) {
+  .image-bleed {
+    margin-left: -15px !important;
+    margin-right: -15px !important;
+  }
+}

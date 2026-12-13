@@ -1,0 +1,153 @@
+/* ================== BỐ CỤC TRANG MOCKTEST ================== */
+.mocktest-layout {
+  display: flex;
+  background-color: rgb(250, 250, 250);
+  min-height: calc(100vh - 70px);
+  padding-top: 20px;
+  position: relative;
+}
+
+/* ================== NÚT MỞ DANH MỤC ================== */
+/* Nút này dùng chung cho cả Desktop và Mobile */
+.glass-btn {
+  background-color: #ffffff !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 6px !important;
+  color: #198754 !important; /* Màu xanh lá */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+  font-weight: 500;
+  transition: all 0.2s ease;
+
+  /* CHỈNH CHIỀU CAO CỦA NÚT TẠI ĐÂY (8px là trên/dưới, 16px là trái/phải) */
+  padding: 4px 16px !important;
+}
+
+.glass-btn:hover {
+  background-color: #f8f9fa !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* ================== SIDEBAR BÊN TRÁI ================== */
+.mocktest-sidebar {
+  background-color: #fff;
+  border-right: 1px solid #eee;
+  height: calc(100vh - 60px);
+  position: sticky;
+  top: 70px;
+  overflow-y: auto;
+  transition: all 0.3s ease-in-out;
+  width: 220px;
+  flex-shrink: 0;
+  margin-left: 15px;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+/* Khi đóng trên PC */
+.mocktest-sidebar.closed {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  border-right: none;
+}
+
+/* ================== NỘI DUNG BÊN PHẢI ================== */
+.mocktest-content {
+  flex: 1;
+  padding: 20px 20% 50px 18%;
+  transition: all 0.3s ease-in-out;
+  max-width: 100%;
+}
+
+/* ================== RESPONSIVE (MOBILE & TABLET) ================== */
+@media (max-width: 991.98px) {
+  .mocktest-layout {
+    flex-direction: column;
+    padding-top: 10px;
+  }
+
+  .mocktest-sidebar {
+    position: relative;
+    top: 0;
+    height: auto;
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #eee;
+    padding: 0;
+  }
+
+  .mocktest-sidebar.closed {
+    width: 100%;
+    height: 0;
+    opacity: 0;
+    border: none;
+  }
+
+  .sidebar-header {
+    padding: 10px 15px;
+  }
+
+  .mocktest-content {
+    padding: 15px;
+  }
+}
+
+/* ================== CÁC CLASS KHÁC ================== */
+.category-list {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.category-list li {
+  margin-bottom: 5px;
+}
+
+.category-list a {
+  display: block;
+  padding: 10px 15px;
+  color: #555;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+  border-left: 4px solid transparent;
+}
+
+.category-list a:hover {
+  color: #ff9800;
+}
+
+.category-list a.active-category {
+  background-color: transparent;
+  color: #ff9800;
+  border-left: 4px solid #ff9800;
+  font-weight: 500;
+}
+
+.custom-card-shadow {
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* ================== CUSTOM AUDIO PLAYER ================== */
+.audio-player-wrapper {
+  background-color: #f8f9fa;
+  padding: 10px 15px;
+  border-radius: 50px;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.custom-audio {
+  height: 30px;
+  outline: none;
+  border-radius: 20px;
+}
+
+.custom-audio::-webkit-media-controls-panel {
+  background-color: #f8f9fa;
+}
+
+/* Hiệu ứng chuyển động cho icon mũi tên */
+.bi-chevron-down,
+.bi-chevron-up {
+  transition: transform 0.3s ease;
+}
