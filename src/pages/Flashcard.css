@@ -1,0 +1,321 @@
+/* ================== KHUNG CHÍNH ================== */
+.flashcard-wrapper {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.flashcard-container {
+  perspective: 1200px;
+  height: 600px;
+  position: relative;
+  width: 100%;
+}
+
+.flashcard-next-card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  border-radius: 1rem; /* rounded-4 */
+  border: 1px solid #dee2e6;
+  transform: scale(0.95) translateY(10px);
+  z-index: 1;
+}
+
+.flashcard-main-motion {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.flashcard-inner {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+/* ================== MẶT TRƯỚC & SAU ================== */
+.flashcard-front,
+.flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  background-color: #fff;
+  border-radius: 50px;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); /* shadow-sm */
+  border: 1px solid #dee2e6;
+}
+
+.flashcard-front {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.flashcard-front-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Đẩy nội dung lên trên */
+
+  /* Dùng margin-top âm để kéo nội dung lên cao hơn */
+  margin-top: 50px;
+
+  /* Hoặc dùng padding-top nếu muốn đẩy xuống, nhưng ở đây bạn muốn kéo lên nên dùng margin */
+  padding-top: 0;
+}
+
+.frog-icon {
+  font-size: 150px; /* Chỉnh kích thước tại đây */
+  line-height: 1;
+}
+
+/* Tùy chỉnh logo trên thẻ Flashcard */
+.flashcard-logo {
+  width: 150px; /* <-- Chỉnh chiều rộng logo tại đây */
+  height: 150px; /* <-- Chỉnh chiều cao logo tại đây */
+  object-fit: contain; /* Giữ nguyên tỷ lệ ảnh, không bị méo */
+  border-radius: 20%; /* (Tùy chọn) Bo tròn logo nếu ảnh vuông */
+
+  /* (Tùy chọn) Đổ bóng nhẹ cho logo nổi bật */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Tùy chỉnh logo nhỏ hơn cho mặt sau */
+.flashcard-logo-small {
+  width: 100px; /* <-- Chỉnh chiều rộng nhỏ hơn (mặc định mặt trước là 150px) */
+  height: 100px; /* <-- Chỉnh chiều cao nhỏ hơn */
+}
+
+.flashcard-back {
+  padding: 1.5rem;
+  transform: rotateY(180deg);
+  overflow-y: auto;
+  cursor: pointer;
+}
+
+.flashcard-example {
+  white-space: pre-line;
+}
+
+/* ================== KHUNG NHẬP ĐÁP ÁN ================== */
+.flashcard-input-wrapper {
+  margin-top: 1.5rem;
+  width: 100%;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.flashcard-input {
+  padding: 12px 20px;
+  width: 100%;
+}
+
+/* ================== TÙY CHỈNH SIDEBAR ================== */
+.flashcard-sidebar-img {
+  width: 70px; /* <-- Chỉnh chiều rộng ảnh tại đây */
+  height: 60px; /* <-- Chỉnh chiều cao ảnh tại đây */
+  object-fit: cover;
+  border-radius: 15px; /* <-- Thêm dòng này để bo góc ảnh */
+}
+
+.flashcard-sidebar-title {
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.flashcard-sidebar-date {
+  font-size: 12px;
+}
+
+/* ================== CÁC CLASS TÙY CHỈNH KHÁC ================== */
+.rounded-pill {
+  border-radius: 50rem !important;
+}
+
+.btn-warning {
+  border-radius: 50rem !important;
+  background-color: #ffb300 !important;
+  border: none !important;
+  transition: all 0.2s ease;
+}
+
+.btn-warning:hover {
+  background-color: #ffa000 !important;
+  transform: scale(1.02);
+}
+
+.form-control.is-valid,
+.form-control.is-invalid {
+  background-image: none !important;
+}
+
+.card {
+  overflow: hidden;
+}
+
+.custom-btn-hover {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.custom-btn-hover:hover {
+  background-color: #f8f9fa !important;
+  color: #495057 !important;
+}
+
+.flashcard-check-btn {
+  width: 100%;
+  max-width: 250px;
+}
+
+.flashcard-input {
+  width: 80% !important; /* Thêm !important để đè Bootstrap */
+  margin: 0 auto !important; /* Căn giữa */
+  background-color: transparent !important;
+  border: 1px solid #dee2e6 !important;
+  box-shadow: none !important;
+  padding: 8px 20px !important; /* Chỉnh chiều cao ở đây */
+  border-radius: 20px !important; /* Giữ bo tròn */
+  text-align: center; /* Căn giữa chữ */
+}
+
+/* Khi click vào ô nhập (focus) */
+.flashcard-input:focus {
+  background-color: transparent !important;
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25); /* Hiệu ứng viền xanh khi focus */
+}
+
+.kanji-box {
+  /* Màu xanh lá nhạt với độ mờ 20% */
+  background-color: rgba(25, 135, 84, 0.15);
+
+  padding: 50px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================== RESPONSIVE CHO MOBILE & TABLET ================== */
+@media (max-width: 991.98px) {
+  /* 1. Đảm bảo khung nội dung Blog được căn giữa và rộng 100% */
+  .blog-content {
+    padding: 15px;
+    max-width: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* 2. Khung Flashcard chiếm 100% chiều rộng thay vì bị bóp */
+  .flashcard-wrapper {
+    max-width: 100%;
+    width: 60%;
+    padding: 0 10px;
+  }
+
+  /* 3. Điều chỉnh chiều cao thẻ cho phù hợp */
+  .flashcard-container {
+    height: 600px; /* Hoặc 400px tùy bạn */
+  }
+
+  /* 4. Thu nhỏ logo */
+  .flashcard-logo {
+    width: 150px;
+    height: 150px;
+  }
+
+  /* 5. Chữ Kanji vừa vặn, không bị rớt dòng */
+  .kanji-box {
+    padding: 50px 40px;
+    width: 75%;
+  }
+
+  .kanji-box {
+    background-color: rgba(25, 135, 84, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* THÊM DÒNG NÀY ĐỂ CHỈNH KHOẢNG CÁCH VỚI LOGO */
+    margin-top: 20px; /* Số âm để kéo lên gần hơn, số dương để đẩy xuống xa hơn */
+  }
+
+  .kanji-box h1 {
+    margin-top: 10px;
+    font-size: 3rem !important;
+    white-space: nowrap; /* Quan trọng: Ngăn chữ rớt dòng */
+  }
+
+  /* 6. Nút Xáo trộn / Đã thuộc không bị tràn */
+  .flashcard-front-content {
+    margin-top: 60px;
+  }
+
+  .flashcard-front .btn {
+    font-size: 14px;
+    padding: 18px !important;
+    white-space: nowrap;
+  }
+
+  /* 7. Khung nhập đáp án */
+  .flashcard-input-wrapper {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .flashcard-input {
+    width: 50% !important;
+  }
+}
+
+/* Tùy chỉnh thanh cuộn cho Sidebar */
+.blog-sidebar::-webkit-scrollbar {
+  width: 6px; /* Độ rộng của thanh cuộn */
+}
+
+.blog-sidebar::-webkit-scrollbar-track {
+  background: #f1f1f1; /* Màu nền của rãnh cuộn */
+  border-radius: 10px;
+}
+
+.blog-sidebar::-webkit-scrollbar-thumb {
+  background: #c1c1c1; /* Màu của thanh kéo */
+  border-radius: 10px;
+}
+
+.blog-sidebar::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8; /* Màu đậm hơn khi di chuột vào */
+}
+
+/* Hiệu ứng khi chọn list: Gạch chân màu cam */
+.active-list-item {
+  background-color: transparent !important;
+  border-bottom: 3px solid #ff9800 !important;
+  border-radius: 0 !important;
+  padding-bottom: 8px !important;
+}
+
+/* Tùy chỉnh icon sửa/xóa */
+.action-icon {
+  font-size: 1rem !important;
+  transition: color 0.2s ease !important;
+}
+
+.action-icon:hover {
+  color: #ff9800 !important;
+}
+
+/* Đảm bảo ảnh và chữ không bị lệch khi có gạch chân */
+.blog-sidebar-item {
+  border-bottom: 3px solid transparent !important;
+  transition: border-color 0.2s ease !important;
+}

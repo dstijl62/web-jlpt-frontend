@@ -16,6 +16,10 @@ import Listening from "./pages/Listening";
 import VocabTest from "./pages/VocabTest";
 import GrammarTest from "./pages/GrammarTest";
 import ReadingTest from "./pages/ReadingTest";
+import TranslationTest from "./pages/TranslationTest";
+import Flashcard from "./pages/Flashcard";
+import FlashcardCreate from "./pages/FlashcardCreate";
+import FlashcardEdit from "./pages/FlashcardEdit";
 import Blog from "./pages/Blog";
 import "./App.css";
 
@@ -40,6 +44,10 @@ function App() {
           <Route path="/vocab-test" element={<VocabTest />} />
           <Route path="/grammar-test" element={<GrammarTest />} />
           <Route path="/reading-test" element={<ReadingTest />} />
+          <Route path="/translation" element={<TranslationTest />} />
+          <Route path="/flashcard" element={<Flashcard />} />
+          <Route path="/flashcard-create" element={<FlashcardCreate />} />
+          <Route path="/flashcard-edit/:id" element={<FlashcardEdit />} />
           <Route path="/blog" element={<Blog />} />
           {/* Thay thế dòng cũ */}
         </Routes>

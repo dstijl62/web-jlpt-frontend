@@ -6,7 +6,7 @@ function Footer() {
       <div className="container">
         <div className="row py-5">
           {/* Cột 1: Logo & Địa chỉ */}
-          <div className="col-md-3">
+          <div className="col-md-3 ps-6">
             <div className="brand-icon mb-2">
               <img src="/images/logo.png" alt="logo" />
             </div>
